@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Love Notes for You 💖</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #ffe6f0, #fff5f8);
+      font-family: 'Comic Sans MS', cursive, sans-serif;
+      overflow: hidden;
+      position: relative;
+    }
+
+    h1 {
+      font-size: 40px;
+      color: #ff4d6d;
+      text-shadow: 2px 2px 4px rgba(255,0,90,0.2);
+      margin-bottom: 10px;
+    }
+
+    h3 {
+      font-size: 18px;
+      color: #444;
+      margin-bottom: 30px;
+    }
+
+    .container {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      max-width: 850px;
+    }
+
+    .note {
+      width: 180px;
+      height: 180px;
+      background: #fff8c5;
+      border-radius: 20px;
+      border: 3px dashed #ff8da1;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      cursor: pointer;
+      position: relative;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      transform: rotate(-3deg);
+      overflow: hidden;
+    }
+
+    .note::after {
+      content: "💖";
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      font-size: 20px;
+      opacity: 0.8;
+    }
+
+    .note:hover {
+      transform: scale(1.07) rotate(0deg);
+      box-shadow: 0 12px 30px rgba(0,0,0,0.15);
+    }
+
+    .note .front {
+      font-size: 40px;
+    }
+
+    .note .message {
+      display: none;
+      font-size: 18px;
+      text-align: center;
+      padding: 15px;
+      line-height: 1.4;
+      animation: fadeIn 0.6s ease, glow 2s infinite alternate;
+      color: #d6336c;
+    }
+
+    .note.open .front {
+      display: none;
+    }
+
+    .note.open .message {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: scale(0.8); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    @keyframes glow {
+      from { text-shadow: 0 0 10px #ffb3c6; }
+      to { text-shadow: 0 0 20px #ff4d6d; }
+    }
+
+    /* Floating hearts inside note */
+    .heart {
+      position: absolute;
+      font-size: 20px;
+      animation: float 2s linear forwards;
+    }
+
+    @keyframes float {
+      0% { opacity: 1; transform: translateY(0) scale(1); }
+      100% { opacity: 0; transform: translateY(-120px) scale(1.5); }
+    }
+
+    /* Background floating hearts */
+    .bg-heart {
+      position: absolute;
+      font-size: 30px;
+      color: rgba(255,77,109,0.2);
+      animation: drift 10s infinite linear;
+    }
+
+    @keyframes drift {
+      from { transform: translateY(100vh) rotate(0deg); }
+      to { transform: translateY(-20vh) rotate(360deg); }
+    }
+
+    footer {
+      margin-top: 30px;
+      font-size: 20px;
+      color: #ff4d6d;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <h1>For My Love 💕</h1>
+  <h3>Click each gift to open my heart ✨</h3>
+
+  <div class="container">
+    <div class="note" data-message="You make my world brighter 🌸">
+      <div class="front">🎁</div>
+      <div class="message"></div>
+    </div>
+    <div class="note" data-message="Every moment with you is my favorite 💕">
+      <div class="front">💌</div>
+      <div class="message"></div>
+    </div>
+    <div class="note" data-message="You’re my forever 🌹">
+      <div class="front">💖</div>
+      <div class="message"></div>
+    </div>
+    <div class="note" data-message="Your smile = my happiness 😍">
+      <div class="front">🎀</div>
+      <div class="message"></div>
+    </div>
+    <div class="note" data-message="You’re the best thing in my life ✨">
+      <div class="front">🌸</div>
+      <div class="message"></div>
+    </div>
+    <div class="note" data-message="I love you endlessly 💞">
+      <div class="front">🥰</div>
+      <div class="message"></div>
+    </div>
+  </div>
+
+  <footer>With all my love, Forever yours ❤️</footer>
+
+  <script>
+    // floating background hearts
+    function createBgHearts() {
+      const heart = document.createElement("div");
+      heart.classList.add("bg-heart");
+      heart.innerHTML = "❤";
+      heart.style.left = Math.random() * 100 + "vw";
+      heart.style.animationDuration = (8 + Math.random() * 5) + "s";
+      document.body.appendChild(heart);
+      setTimeout(() => { heart.remove(); }, 15000);
+    }
+    setInterval(createBgHearts, 800);
+
+    // notes logic
+    const notes = document.querySelectorAll('.note');
+    notes.forEach(note => {
+      note.addEventListener('click', () => {
+        if (!note.classList.contains('open')) {
+          note.classList.add('open');
+          note.querySelector('.message').innerText = note.getAttribute('data-message');
+          
+          // spawn floating hearts
+          for (let i = 0; i < 6; i++) {
+            let heart = document.createElement('span');
+            heart.classList.add('heart');
+            heart.innerText = '❤️';
+            heart.style.left = Math.random() * 100 + '%';
+            heart.style.top = '70%';
+            note.appendChild(heart);
+
+            setTimeout(() => {
+              heart.remove();
+            }, 2000);
+          }
+        }
+      });
+    });
+  </script>
+</body>
+</html>
